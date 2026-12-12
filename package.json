@@ -1,0 +1,23 @@
+{
+  "name": "travelshield-server",
+  "version": "1.0.0",
+  "description": "TravelShield - AI-driven smart tourist safety and emergency response system (Node.js + Express API)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node src/seed.js --reset"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.12",
+    "nodemailer": "^6.10.1",
+    "qrcode": "^1.5.4"
+  }
+}
