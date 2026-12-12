@@ -1,0 +1,15 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+if not exist server\node_modules\express (
+  echo Run setup.bat first.
+  pause
+  exit /b 1
+)
+echo This deletes all data and reloads the demo accounts with fresh dates. Close run.bat first.
+choice /m "Continue"
+if errorlevel 2 exit /b 0
+cd server
+node src\seed.js --reset
+cd ..
+pause
