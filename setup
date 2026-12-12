@@ -1,0 +1,50 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+title TravelShield - setup
+echo ============================================================
+echo  TravelShield - AI-Driven Smart Tourist Safety
+echo  One-time setup
+echo ============================================================
+where node >nul 2>&1
+if errorlevel 1 (
+  echo.
+  echo Node.js 18 or newer is required.
+  echo Install the LTS version from https://nodejs.org/ and run setup.bat again.
+  pause
+  exit /b 1
+)
+set NODEMAJOR=
+for /f "tokens=1 delims=." %%a in ('node -p "process.versions.node"') do set NODEMAJOR=%%a
+if not defined NODEMAJOR set NODEMAJOR=0
+if %NODEMAJOR% LSS 18 (
+  echo.
+  echo Node.js %NODEMAJOR% is installed, but version 18 or newer is required.
+  echo Install the LTS version from https://nodejs.org/ and run setup.bat again.
+  pause
+  exit /b 1
+)
+for /f "delims=" %%v in ('node -v') do echo Using Node.js %%v
+echo.
+echo [1/2] Installing server packages (first run takes a minute)...
+cd server
+call npm install --omit=dev --no-audit --no-fund
+if errorlevel 1 (
+  echo Package install failed - check the internet connection and run setup.bat again.
+  cd ..
+  pause
+  exit /b 1
+)
+echo.
+echo [2/2] Checking the web interface and configuration...
+if not exist public\index.html (
+  echo The prebuilt web interface ^(server\public^) is missing.
+  cd ..
+  pause
+  exit /b 1
+)
+if not exist .env copy .env.example .env >nul
+cd ..
+echo.
+echo Setup complete. Start the application with run.bat
+pause
